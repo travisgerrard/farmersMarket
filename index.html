@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Farmers Market Fund</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-labelledby="app-title">
+        <div class="brand-lockup">
+          <div class="market-mark" aria-hidden="true">
+            <span class="mark-canopy"></span>
+            <span class="mark-crate"></span>
+            <span class="mark-produce mark-produce-a"></span>
+            <span class="mark-produce mark-produce-b"></span>
+            <span class="mark-produce mark-produce-c"></span>
+          </div>
+          <div>
+            <p class="eyebrow">Wednesday market budget</p>
+            <h1 id="app-title">Farmers Market Fund</h1>
+          </div>
+        </div>
+        <div class="summary-strip" aria-label="Budget summary">
+          <div>
+            <span class="summary-label">Household left</span>
+            <strong id="householdRemaining">$0.00</strong>
+          </div>
+          <div>
+            <span class="summary-label">Spent so far</span>
+            <strong id="householdSpent">$0.00</strong>
+          </div>
+          <div>
+            <span class="summary-label">Market days</span>
+            <strong id="marketDayCount">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-band" aria-label="Budget settings">
+        <form id="settingsForm" class="settings-form">
+          <label>
+            <span>Budget per child</span>
+            <input id="defaultBudget" type="number" min="0" step="0.01" inputmode="decimal" />
+          </label>
+          <label>
+            <span>Start</span>
+            <input id="periodStart" type="date" />
+          </label>
+          <label>
+            <span>End</span>
+            <input id="periodEnd" type="date" />
+          </label>
+          <button type="submit">Save Settings</button>
+        </form>
+        <form id="addChildForm" class="add-child-form">
+          <label>
+            <span>Add child</span>
+            <input id="childName" type="text" autocomplete="off" placeholder="Name" />
+          </label>
+          <button type="submit">Add</button>
+        </form>
+      </section>
+
+      <section class="sync-band" aria-label="Google Sheet sync settings">
+        <form id="syncForm" class="sync-form">
+          <label>
+            <span>Apps Script URL</span>
+            <input id="syncUrl" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" />
+          </label>
+          <label>
+            <span>Shared secret</span>
+            <input id="syncSecret" type="password" autocomplete="off" placeholder="Family passcode" />
+          </label>
+          <button type="submit">Save Sync</button>
+          <button id="refreshSync" class="secondary-button" type="button">Refresh</button>
+          <button id="uploadLocal" class="secondary-button" type="button">Upload This Device</button>
+          <button id="disableSync" class="secondary-button danger-button" type="button">Local Only</button>
+        </form>
+        <p id="syncStatus" class="sync-status" role="status">Local-only mode. Data is saved in this browser.</p>
+      </section>
+
+      <section class="timeline-band" aria-labelledby="timeline-title">
+        <div class="section-heading">
+          <p id="periodLabel" class="eyebrow">May 27 to June 30, 2026</p>
+          <h2 id="timeline-title">Market Wednesdays</h2>
+        </div>
+        <div id="marketTimeline" class="market-timeline"></div>
+      </section>
+
+      <section class="children-section" aria-labelledby="children-title">
+        <div class="section-heading row-heading">
+          <div>
+            <p id="storageModeLabel" class="eyebrow">Local to this browser</p>
+            <h2 id="children-title">Kids</h2>
+          </div>
+          <button id="resetAll" class="text-button" type="button">Reset All</button>
+        </div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-illustration" aria-hidden="true"></div>
+          <h3>Add each kid to start tracking their $50 market fund.</h3>
+        </div>
+        <div id="childrenGrid" class="children-grid"></div>
+      </section>
+    </main>
+
+    <template id="childCardTemplate">
+      <article class="child-card">
+        <div class="child-card-header">
+          <div>
+            <h3 class="child-name"></h3>
+            <p class="child-meta"></p>
+          </div>
+          <button class="icon-button remove-child" type="button" aria-label="Remove child" title="Remove child">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
+        <div class="meter-wrap" aria-hidden="true">
+          <span class="meter-fill"></span>
+        </div>
+
+        <div class="money-grid">
+          <div>
+            <span class="summary-label">Remaining</span>
+            <strong class="remaining"></strong>
+          </div>
+          <div>
+            <span class="summary-label">Spent</span>
+            <strong class="spent"></strong>
+          </div>
+        </div>
+
+        <form class="spend-form">
+          <label>
+            <span>Amount</span>
+            <input class="spend-amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" />
+          </label>
+          <label>
+            <span>Note</span>
+            <input class="spend-note" type="text" autocomplete="off" placeholder="Peaches, flowers, cookies..." />
+          </label>
+          <button type="submit">Subtract</button>
+        </form>
+
+        <div class="quick-row" aria-label="Quick subtract amounts">
+          <button type="button" data-amount="1">$1</button>
+          <button type="button" data-amount="2">$2</button>
+          <button type="button" data-amount="5">$5</button>
+          <button type="button" data-amount="10">$10</button>
+        </div>
+
+        <div class="history-wrap">
+          <div class="history-title">Spending history</div>
+          <ol class="history-list"></ol>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
